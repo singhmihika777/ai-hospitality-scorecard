@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Hospitality Scorecard</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--bd:#ddd;--ac:#0b6e4f}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#999;--bd:#333;--ac:#4cc9a0}}
+body{font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:820px;margin:auto;padding:24px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}.bar{height:10px;background:var(--ac);border-radius:5px}
+.mut{color:var(--mut)}details{margin:8px 0}pre{white-space:pre-wrap;font-size:13px}</style></head><body>
+<h1>AI Hospitality Scorecard</h1>
+<p class="mut">How well do freely available AI models handle real hospitality tasks: dates, pricing, Hinglish, conflicting requests, and made-up facts? Updated weekly. <span id="meta"></span></p>
+<div id="out">Loading...</div>
+<h3>Method and limits</h3>
+<p class="mut">Each model gets the same tasks at temperature 0. Numeric tasks are checked by code; open-ended ones are graded by an LLM judge against a written rubric. Small test set and single runs, so treat scores as indicative. All prompts and failures are public in the repo.</p>
+<script>fetch("results.json").then(r=>r.json()).then(d=>{
+document.getElementById("meta").textContent="Last run: "+d.updated+" | "+d.tests+" tests | judge: "+d.judge;
+const e=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+document.getElementById("out").innerHTML="<table><tr><th>Model</th><th>Score</th><th></th></tr>"+d.models.map(m=>`<tr><td>${e(m.model)}</td><td>${m.score}% (${m.passed}/${m.graded})</td><td style="width:40%"><div class="bar" style="width:${m.score}%"></div></td></tr>`).join("")+"</table>"+
+d.models.map(m=>`<details><summary>${e(m.model)}: ${m.failures.length} failures</summary>`+Object.entries(m.by_cat).map(([k,v])=>`<span class="mut">${k}: ${v}% &nbsp;</span>`).join("")+m.failures.map(f=>`<p><b>${f.id}</b> ${e(f.prompt)}<br><span class="mut">${e(f.reason)}</span></p><pre>${e(f.answer)}</pre>`).join("")+"</details>").join("");
+fetch("agreement.json").then(r=>r.json()).then(a=>{document.getElementById("meta").textContent+=" | judge agreed with human labels "+a.rate+"% ("+a.labeled+" checked)"}).catch(()=>{});
+}).catch(()=>document.getElementById("out").textContent="No results yet. Run run_eval.py first.");</script></body></html>

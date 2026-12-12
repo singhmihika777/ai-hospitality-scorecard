@@ -1,0 +1,22 @@
+name: weekly-eval
+on:
+  schedule: [{cron: "0 4 * * 1"}]   # every Monday. No pull-request trigger on purpose: keeps your secrets safe.
+  workflow_dispatch:                 # lets you press "Run workflow" by hand
+permissions:
+  contents: write
+concurrency: weekly-eval
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python check_secrets.py
+      - run: python run_eval.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - run: |
+          git config user.name "scorecard-bot"; git config user.email "bot@users.noreply.github.com"
+          git add results.json; git commit -m "weekly results" || echo "no change"; git push
