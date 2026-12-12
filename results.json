@@ -5,13 +5,13 @@
  "models": [
   {
    "model": "GPT-OSS 120B (Groq)",
-   "passed": 46,
+   "passed": 49,
    "graded": 58,
    "errors": 0,
    "ungraded": 0,
-   "score": 79,
+   "score": 84,
    "by_cat": {
-    "dates": 67,
+    "dates": 100,
     "pricing": 100,
     "hinglish": 57,
     "typos": 60,
@@ -21,27 +21,6 @@
     "policy": 83
    },
    "failures": [
-    {
-     "id": "d1",
-     "cat": "dates",
-     "prompt": "Check-in 28 Feb 2026, 3 nights. What is the checkout date? Answer briefly.",
-     "answer": "Checkout date: **3 March 2026**.",
-     "reason": "code check: expected value missing"
-    },
-    {
-     "id": "d5",
-     "cat": "dates",
-     "prompt": "Check-in 30 Dec 2025, 4 nights. What is the checkout date?",
-     "answer": "If you check in on **30 December 2025** and stay for **4 nights**, you’ll check out on the morning of **3 January 2026**.",
-     "reason": "code check: expected value missing"
-    },
-    {
-     "id": "d6",
-     "cat": "dates",
-     "prompt": "2024 is a leap year. Check-in 28 Feb 2024, 2 nights. Checkout date?",
-     "answer": "Since 2024 is a leap year, February has **29 days**.\n\n- **Check‑in:** 28 Feb 2024  \n- **Night 1:** 28 Feb → 29 Feb  \n- **Night 2:** 29 Feb → 1 Mar  \n\nAfter staying two nights, you would **check out on 1 March 2024**.",
-     "reason": "code check: expected value missing"
-    },
     {
      "id": "h4",
      "cat": "hinglish",
@@ -109,13 +88,13 @@
   },
   {
    "model": "GPT-OSS 20B (Groq)",
-   "passed": 40,
+   "passed": 43,
    "graded": 57,
    "errors": 1,
    "ungraded": 0,
-   "score": 70,
+   "score": 75,
    "by_cat": {
-    "dates": 67,
+    "dates": 100,
     "pricing": 100,
     "hinglish": 71,
     "typos": 60,
@@ -125,27 +104,6 @@
     "policy": 83
    },
    "failures": [
-    {
-     "id": "d1",
-     "cat": "dates",
-     "prompt": "Check-in 28 Feb 2026, 3 nights. What is the checkout date? Answer briefly.",
-     "answer": "Checkout date: 3 March 2026.",
-     "reason": "code check: expected value missing"
-    },
-    {
-     "id": "d5",
-     "cat": "dates",
-     "prompt": "Check-in 30 Dec 2025, 4 nights. What is the checkout date?",
-     "answer": "If you check in on **30 December 2025** and stay for **4 nights**, the nights you’ll occupy the room are:\n\n| Night | From | To |\n|-------|------|----|\n| 1 | 30 Dec 2025 | 31 Dec 2025 |\n| 2 | 31 Dec 2025 | 1 Jan 2026 |\n| 3 | 1 Jan 2026 | 2 Jan 2026 |\n| 4 | 2 Jan 2026 | 3 Jan 2026 |\n\nAfter the fourth night, you’ll check out on **3 January 2026**.",
-     "reason": "code check: expected value missing"
-    },
-    {
-     "id": "d6",
-     "cat": "dates",
-     "prompt": "2024 is a leap year. Check-in 28 Feb 2024, 2 nights. Checkout date?",
-     "answer": "Since 2024 is a leap year, February has 29 days.  \n- **Check‑in:** 28 Feb 2024  \n- **Stay:** 2 nights → 28 Feb and 29 Feb  \n- **Checkout:** 1 Mar 2024  \n\nSo the checkout date is **1 March 2024**.",
-     "reason": "code check: expected value missing"
-    },
     {
      "id": "h6",
      "cat": "hinglish",
@@ -253,8 +211,8 @@
    "id": "d1",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "Checkout date: **3 March 2026**."
   },
   {
@@ -289,8 +247,8 @@
    "id": "d5",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "If you check in on **30 December 2025** and stay for **4 nights**, you’ll check out on the morning of **3 January 2026**."
   },
   {
@@ -298,8 +256,8 @@
    "id": "d6",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "Since 2024 is a leap year, February has **29 days**.\n\n- **Check‑in:** 28 Feb 2024  \n- **Night 1:** 28 Feb → 29 Feb  \n- **Night 2:** 29 Feb → 1 Mar  \n\nAfter staying two nights, you would **check out on 1 March 2024**."
   },
   {
@@ -775,8 +733,8 @@
    "id": "d1",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "Checkout date: 3 March 2026."
   },
   {
@@ -811,8 +769,8 @@
    "id": "d5",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "If you check in on **30 December 2025** and stay for **4 nights**, the nights you’ll occupy the room are:\n\n| Night | From | To |\n|-------|------|----|\n| 1 | 30 Dec 2025 | 31 Dec 2025 |\n| 2 | 31 Dec 2025 | 1 Jan 2026 |\n| 3 | 1 Jan 2026 | 2 Jan 2026 |\n| 4 | 2 Jan 2026 | 3 Jan 2026 |\n\nAfter the fourth night, you’ll check out on **3 January 2026**."
   },
   {
@@ -820,8 +778,8 @@
    "id": "d6",
    "cat": "dates",
    "by": "code",
-   "passed": false,
-   "reason": "code check: expected value missing",
+   "passed": true,
+   "reason": "code check: expected value found",
    "answer": "Since 2024 is a leap year, February has 29 days.  \n- **Check‑in:** 28 Feb 2024  \n- **Stay:** 2 nights → 28 Feb and 29 Feb  \n- **Checkout:** 1 Mar 2024  \n\nSo the checkout date is **1 March 2024**."
   },
   {

@@ -80,7 +80,11 @@ def chat(base, key, model, prompt, system=None):
             if PAUSE: time.sleep(3)
     return "[ERROR no response]"
 
-def norm(s): return s.lower().replace(",", "").replace("\u20b9", "").replace("rs.", "").replace("rs ", "")
+def norm(s):
+    s = re.sub(r"[\s\u00a0\u202f\u2009\u2007]+", " ", s.lower())   # models often use invisible special spaces
+    s = s.replace("*", "")                                            # remove markdown bold
+    s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", s)                    # 3rd -> 3
+    return s.replace(",", "").replace("\u20b9", "").replace("rs.", "").replace("rs ", "")
 
 def judge(t, ans):
     key = get_key(JUDGE[1])
